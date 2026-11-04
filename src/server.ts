@@ -6,23 +6,36 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { bragGeneratorFlow } from './flows';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+app.use(express.json());
+
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Micro-BFF endpoint that invokes the Genkit flow on the server.
  */
+app.post(['/api/brag', '/api/brag/'], async (req, res) => {
+  try {
+    const definition = req.body?.definition;
+    if (!definition || typeof definition !== 'string') {
+      res.status(400).json({ error: 'O campo "definition" é obrigatório.' });
+      return;
+    }
+
+    const result = await bragGeneratorFlow({ definition: req.body.definition });
+    res.json(result);
+  } catch (error) {
+    console.error('Erro ao executar bragGeneratorFlow:', error);
+    res.status(500).json({
+      error: 'Erro interno ao gerar o Brag Document.',
+      details: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
 
 /**
  * Serve static files from /browser
