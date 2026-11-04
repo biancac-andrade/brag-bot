@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -34,7 +35,14 @@
             },
             "ssr": {
               "entry": "src/server.ts"
-            }
+            },
+            "externalDependencies": [
+              "genkit",
+              "@genkit-ai/google-genai",
+              "@genkit-ai/ai",
+              "@genkit-ai/core",
+              "express"
+            ]
           },
           "configurations": {
             "production": {
