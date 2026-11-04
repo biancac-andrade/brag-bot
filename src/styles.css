@@ -1,3 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Agdasima', 'Space Grotesk', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+
+  --color-unipds-bg: #04090a;
+  --color-unipds-surface: #061517;
+  --color-unipds-navy: #040028;
+  --color-unipds-lime: #d6ff00;
+  --color-unipds-lime-hover: #b4ff1a;
+  --color-unipds-green: #98e700;
+  --color-unipds-cyan: #00fffe;
+  --color-unipds-teal: #00505e;
+  --color-unipds-border: #425759;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-unipds-bg);
+  color: #ffffff;
+}
